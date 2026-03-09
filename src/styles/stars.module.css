@@ -1,0 +1,91 @@
+.container {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.container.readonly {
+  cursor: default;
+}
+
+.star {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+/* Каждая звезда разбита на 2 половины для поддержки шага 0.5 */
+.halfHitbox {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 50%;
+  z-index: 1;
+}
+
+.halfHitbox.left {
+  left: 0;
+}
+
+.halfHitbox.right {
+  right: 0;
+}
+
+/* SVG-иконка звезды */
+.starIcon {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Пустая звезда */
+.starIcon path {
+  fill: rgba(255, 255, 255, 0.2);
+  transition: fill 0.15s ease;
+}
+
+/* Закрашенная звезда (активная или при hover) */
+.starIcon.filled path {
+  fill: #f5b500;
+}
+
+/* Половинчатая звезда: используем clip-path */
+.starIcon.halfFilled path {
+  fill: #f5b500;
+  clip-path: inset(0 50% 0 0);
+}
+
+/* Для незакрашенной половины под half-filled */
+.starBg path {
+  fill: rgba(255, 255, 255, 0.2);
+}
+
+/* Hover-подсветка */
+.container:not(.readonly):hover .starIcon path {
+  fill: rgba(255, 255, 255, 0.3);
+}
+
+.container:not(.readonly):hover .starIcon.hovered path {
+  fill: #f5b500;
+}
+
+.container:not(.readonly):hover .starIcon.hoveredHalf path {
+  fill: #f5b500;
+  clip-path: inset(0 50% 0 0);
+}
+
+/* Размеры */
+.small .star {
+  width: 12px;
+  height: 12px;
+}
+
+.large .star {
+  width: 20px;
+  height: 20px;
+}

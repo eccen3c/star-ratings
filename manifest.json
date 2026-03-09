@@ -1,0 +1,8 @@
+{
+  "name": "Star Ratings",
+  "description": "5-star rating system for Spotify tracks, stored in playlists",
+  "preview": "screenshot.png",
+  "main": "dist/star-ratings.js",
+  "readme": "README.md",
+  "tags": ["ratings", "stars", "playlists"]
+}
